@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codealpha·portfolio</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #cddbe8;
+      color: #08182b;
+      line-height: 1.6;
+      scroll-behavior: smooth; /* native smooth scroll */
+    }
+
+    /* header & navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 10, 30, 0.08);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #2563eb, #0f2b5c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e2b3a;
+      transition: color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    /* main container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* sections general */
+    section {
+      padding: 5rem 0 4rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    #home {
+      padding-top: 7rem; 
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #2563eb;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .section-title:hover::after {
+      width: 100px;
+    }
+
+    /* HERO / HOME */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-content .greeting {
+      font-size: 1.2rem;
+      color: #2563eb;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(135deg, #2563eb, #7b4df0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #2c3e50;
+      max-width: 500px;
+      margin: 1.5rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 8px 14px rgba(37, 99, 235, 0.25);
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0f2b5c;
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 15px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .hero-avatar {
+      flex: 0 0 280px;
+      text-align: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .avatar-box {
+      width: 260px;
+      height: 260px;
+      background: linear-gradient(145deg, #d9e2ef, #ffffff);
+      border-radius: 42% 58% 70% 30% / 44% 36% 64% 56%;
+      box-shadow: 20px 20px 40px rgba(0,20,40,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #2563eb;
+      border: 4px solid rgba(255,255,255,0.6);
+      transition: border-radius 0.5s;
+    }
+
+    .avatar-box:hover {
+      border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* about */
+    .about-text {
+      font-size: 1.2rem;
+      max-width: 800px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(4px);
+      padding: 2rem;
+      border-radius: 30px;
+      box-shadow: 0 25px 40px -20px rgba(0,32,64,0.2);
+      transition: all 0.3s;
+    }
+
+    .about-text:hover {
+      background: white;
+      box-shadow: 0 30px 50px -20px #2563eb40;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .skill-item {
+      background: white;
+      padding: 0.8rem 2rem 0.8rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.25s;
+      border: 1px solid rgba(37,99,235,0.1);
+    }
+
+    .skill-item i {
+      color: #2563eb;
+      font-size: 1.3rem;
+    }
+
+    .skill-item:hover {
+      background: #2563eb;
+      color: white;
+      transform: translateY(-5px) scale(1.02);
+      border-color: transparent;
+      box-shadow: 0 15px 20px -8px #2563eb;
+    }
+
+    .skill-item:hover i {
+      color: white;
+    }
+
+    /* projects card */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0, 10, 30, 0.05);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      border: 1px solid #ffffff80;
+      backdrop-filter: blur(4px);
+    }
+
+    .project-card:hover {
+      transform: scale(1.02) translateY(-12px);
+      box-shadow: 0 35px 40px -15px #2563eb40;
+      border-color: #2563eb30;
+    }
+
+    .project-icon {
+      font-size: 2.6rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .project-tags span {
+      background: #eef4ff;
+      color: #1e3a8a;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .card-link {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+
+    .card-link:hover {
+      gap: 10px;
+      color: #0f2b5c;
+    }
+
+    /* resume & contact hybrid */
+    .resume-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 30px -10px rgba(0,20,50,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s;
+    }
+
+    .resume-card:hover {
+      background: #f0f7ff;
+      box-shadow: 0 30px 40px -12px #2563eb60;
+    }
+
+    .resume-left h3 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .resume-left p {
+      color: #2c3e50;
+      margin: 0.5rem 0 0;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #2563eb;
+      color: #2563eb;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* contact links */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      justify-content: center;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 1.2rem 2.2rem;
+      border-radius: 80px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .contact-item i {
+      color: #2563eb;
+      font-size: 1.6rem;
+    }
+
+    .contact-item:hover {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.06) translateY(-5px);
+      border-color: white;
+      box-shadow: 0 20px 25px -8px #2563eb;
+    }
+
+    .contact-item:hover i {
+      color: white;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 2rem;
+      color: #4b5563;
+      border-top: 1px solid #dce7f2;
+    }
+
+    /* small screens */
+    @media (max-width: 650px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .avatar-box {
+        width: 200px;
+        height: 200px;
+        font-size: 4rem;
+      }
+      .hero-avatar {
+        flex-basis: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Code Alpha</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME section -->
+    <section id="home">
+      <div class="container hero">
+        <div class="hero-content">
+          <span class="greeting">👋 Hello, I'm</span>
+          <h1>codealpha <span></span></h1>
+          <p class="hero-desc">Creative front‑end developer & UI designer, building digital experiences that people love.</p>
+          <a href="#projects" class="btn">See my work <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+        </div>
+        <div class="hero-avatar">
+          <div class="avatar-box">
+            <i class="fas fa-code"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT section -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <div class="about-text">
+          <p>I’m forom codealpha — a developer with 5+ years of crafting responsive, accessible websites. I believe in clean design and performant code. Currently exploring creative interactions and the intersection of design and tech. Based in Seattle, working with clients worldwide.</p>
+          <p style="margin-top: 1rem;">⚡ Outside coding: I sketch, climb, and read sci‑fi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS section -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills & tools</h2>
+        <div class="skills-grid">
+          <div class="skill-item"><i class="fab fa-html5"></i> HTML5</div>
+          <div class="skill-item"><i class="fab fa-css3-alt"></i> CSS3 </div>
+          <div class="skill-item"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+          <div class="skill-item"><i class="fab fa-react"></i> React</div>
+          <div class="skill-item"><i class="fab fa-vuejs"></i> Vue</div>
+          <div class="skill-item"><i class="fab fa-figma"></i> Figma</div>
+          <div class="skill-item"><i class="fas fa-code-branch"></i> Git & GitHub</div>
+          <div class="skill-item"><i class="fas fa-mobile-alt"></i> responsive</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS section -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
+            <h3>weather flow</h3>
+            <p>Minimal weather app with animated backgrounds and 5‑day forecast. Uses OpenWeather API.</p>
+            <div class="project-tags"><span>#React</span><span>#API</span><span>#CSS</span></div>
+            <a href="#" class="card-link">Live demo <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-cart-shopping"></i></div>
+            <h3>urban cart</h3>
+            <p>E‑commerce UI with smooth cart interactions and hover product cards.</p>
+            <div class="project-tags"><span>#Vue</span><span>#Pinia</span><span>#tailwind</span></div>
+            <a href="#" class="card-link">Live demo <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-brain"></i></div>
+            <h3>task flow</h3>
+            <p>Drag‑drop task manager with local storage & micro‑animations.</p>
+            <div class="project-tags"><span>#JS</span><span>#dnd</span><span>#CSS Grid</span></div>
+            <a href="#" class="card-link">Live demo <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME section + CONTACT teaser (combined clean) -->
+    <section id="resume">
+      <div class="container">
+        <h2 class="section-title">Resume</h2>
+        <div class="resume-card">
+          <div class="resume-left">
+            <h3>Download my CV</h3>
+            <p><i class="fas fa-file-pdf" style="color:#2563eb; margin-right: 8px;"></i> Code_Alpha_developer.pdf</p>
+          </div>
+          <a href="#" class="btn btn-outline" download><i class="fas fa-download"></i> Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT section -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Let's connect</h2>
+        <div class="contact-flex">
+          <a href="#" class="contact-item"><i class="fas fa-envelope"></i> codealpha@portfolio.dev</a>
+          <a href="#" class="contact-item"><i class="fab fa-github"></i> github/codealpha</a>
+          <a href="#" class="contact-item"><i class="fab fa-linkedin-in"></i> linkedin/in/codealpha</a>
+          <a href="#" class="contact-item"><i class="fab fa-x-twitter"></i> @code_alpha</a>
+        </div>
+        <!-- small extra CTA -->
+        <div style="text-align: center; margin-top: 3rem;">
+          <p style="opacity: 0.7; font-size: 1.1rem;"> based in Seettle – open for freelance or full‑time</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Code Alpha – built with HTML, CSS, and  JavaScript .</p>
+    <p style="margin-top: 0.8rem; font-size: 0.95rem;">
+     
+    </p>
+  </footer>
+
+  <script>
+    (function() {
+      // set current year in footer (just a nice touch)
+      document.querySelector('footer p:first-child').innerHTML = `© ${new Date().getFullYear()} Code Alpha – built with HTML, CSS, and  JS.`;
+      
+      
+    })();
+  </script>
+</body>
+</html>
